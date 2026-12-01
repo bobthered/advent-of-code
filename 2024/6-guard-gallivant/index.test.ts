@@ -1,19 +1,18 @@
-import { expect } from "jsr:@std/expect";
-import { resolve } from "jsr:@std/path";
-import { describe, it } from "jsr:@std/testing/bdd";
+import { describe, it, expect } from "vitest";
+import { readFile } from "node:fs/promises";
 import { partOne, partTwo } from "./solution.ts";
 
-const example1 = await Deno.readTextFile(
-  resolve(import.meta.dirname || "", "./inputs/example1.txt")
-);
-// const example2 = await Deno.readTextFile(
-//   resolve(import.meta.dirname || '', "./inputs/example2.txt")
-// );
-const input = await Deno.readTextFile(
-  resolve(import.meta.dirname || "", "./inputs/input.txt")
-);
+const example1 = await readFile(new URL("./inputs/example1.txt", import.meta.url), "utf8");
+const input = await readFile(new URL("./inputs/input.txt", import.meta.url), "utf8");
 
 describe("Part One", () => {
+  it("Stops when a guard is enclosed by walls", () => {
+    expect(partOne("###\n#^#\n###")).toBe(1);
+  });
+  it("Accepts LF and CRLF maps", () => {
+    expect(partOne("...\n.^.\n...")).toBe(2);
+    expect(partOne("...\r\n.^.\r\n...")).toBe(2);
+  });
   it("Example", () => {
     expect(partOne(example1)).toBe(41);
   });

@@ -13,7 +13,7 @@ const convertDiskMapToBlocks = (diskMap: string) =>
 const defragmentBlocks = (blocks: Block[]): number[] => {
   let leftPointer = 0;
   let rightPointer = blocks.length - 1;
-  while (leftPointer !== rightPointer) {
+  while (leftPointer < rightPointer) {
     if (blocks[leftPointer] !== "") {
       leftPointer++;
     }
@@ -45,58 +45,33 @@ export const partOne = (diskMap = "") => {
 };
 
 export const partTwo = (diskMap = "") => {
-  const arr = [];
+  const files: { id: number; start: number; length: number }[] = [];
+  const gaps: { start: number; length: number }[] = [];
+  let position = 0;
+  [...diskMap.trim()].forEach((digit, index) => {
+    const length = Number(digit);
+    if (index % 2 === 0) {
+      if (length) files.push({ id: index / 2, start: position, length });
+    } else if (length) {
+      const previous = gaps[gaps.length - 1];
+      if (previous && previous.start + previous.length === position) previous.length += length;
+      else gaps.push({ start: position, length });
+    }
+    position += length;
+  });
 
-  for (let i = 0; i < diskMap.length; i++) {
-    const fileSize = parseInt(diskMap[i * 2]);
-    const freeSpace = parseInt(diskMap[i * 2 + 1]);
-    for (let j = 0; j < fileSize; j++) arr.push(`${i}`);
-    for (let j = 0; j < freeSpace; j++) arr.push(".");
-  }
-
-  for (let i = arr.length - 1; i >= 0; i--) {
-    if (arr[i] !== ".") {
-      const blockIdxs = [];
-      for (let j = i; j >= 0; j--) {
-        if (arr[j] == arr[i]) {
-          blockIdxs.push(j);
-        } else {
-          for (let k = 0; k < i; k++) {
-            if (arr[k] === ".") {
-              let dotBlockIdxs = [];
-              for (let l = k; l < arr.length; l++) {
-                if (arr[l] === arr[k]) {
-                  dotBlockIdxs.push(l);
-                } else {
-                  if (blockIdxs.length <= dotBlockIdxs.length) {
-                    for (let m = 0; m < blockIdxs.length; m++) {
-                      if (blockIdxs[m] > dotBlockIdxs[m]) {
-                        const ch: string = arr[blockIdxs[m]];
-                        arr[blockIdxs[m]] = arr[dotBlockIdxs[m]];
-                        arr[dotBlockIdxs[m]] = ch;
-                      }
-                    }
-                    break;
-                  } else {
-                    dotBlockIdxs = [];
-                  }
-                }
-              }
-            }
-          }
-
-          i = j + 1;
-          break;
-        }
-      }
+  for (let index = files.length - 1; index >= 0; index--) {
+    const file = files[index];
+    for (const gap of gaps) {
+      if (gap.start >= file.start) break;
+      if (gap.length < file.length) continue;
+      file.start = gap.start;
+      gap.start += file.length;
+      gap.length -= file.length;
+      // Vacated space is to the right of every remaining file.
+      break;
     }
   }
-
-  let sum = 0;
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] !== ".") {
-      sum += i * parseInt(arr[i]);
-    }
-  }
-  return sum;
+  return files.reduce((sum, file) => sum + file.id *
+    (file.length * file.start + file.length * (file.length - 1) / 2), 0);
 };

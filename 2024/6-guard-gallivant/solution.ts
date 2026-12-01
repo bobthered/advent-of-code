@@ -1,124 +1,72 @@
-type Guard = {
-  directionKey: string;
-  x: number;
-  y: number;
-};
+type Position = { x: number; y: number };
+const directions = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 
-type Map = {
-  directionKeys: string[];
-  value: string;
-}[][];
-
-const guardDirections = new Map([
-  ["^", { x: 0, y: -1 }],
-  [">", { x: 1, y: 0 }],
-  ["v", { x: 0, y: 1 }],
-  ["<", { x: -1, y: 0 }],
-]);
-
-const guardIsInMap = (guard: Guard, map: Map) =>
-  map?.[guard.y]?.[guard.x]?.value !== undefined;
-
-const haveVisitedNextPosition = (guard: Guard, map: Map) => {
-  const guardTranslate = guardDirections.get(guard.directionKey) || {
-    x: 0,
-    y: 0,
-  };
-  const guardNewX = guard.x + guardTranslate.x;
-  const guardNewY = guard.y + guardTranslate.y;
-  return (map?.[guardNewY]?.[guardNewX]?.directionKeys || []).includes(
-    guard.directionKey
-  );
-};
-
-const initializeMap = (input = "", guard: Guard) => {
-  const map = input.split("\r\n").map((string, y) => {
-    const row = string.split("").map((string, x) => {
-      const cell = { directionKeys: [], value: string };
-      if (guardDirections.has(string)) {
-        guard.directionKey = string;
-        guard.x = x;
-        guard.y = y;
-        cell.value = "X";
+const parseMap = (input: string) => {
+  const grid = input.trimEnd().split(/\r?\n/).map((row) => row.split(""));
+  let start: Position | undefined;
+  let direction = 0;
+  for (let y = 0; y < grid.length; y++) {
+    for (let x = 0; x < grid[y].length; x++) {
+      const index = "^>v<".indexOf(grid[y][x]);
+      if (index >= 0) {
+        start = { x, y };
+        direction = index;
       }
-      return cell;
-    });
-    return row;
-  });
-
-  return { guard, map };
-};
-
-const moveGuard = (guard: Guard, map: Map) => {
-  const guardTranslate = guardDirections.get(guard.directionKey) || {
-    x: 0,
-    y: 0,
-  };
-  const guardNewX = guard.x + guardTranslate.x;
-  const guardNewY = guard.y + guardTranslate.y;
-  if (map?.[guardNewY]?.[guardNewX]?.value === "#") {
-    const guardDirectionKeys = [...guardDirections].map(([key]) => key);
-    let guardDirectionKeyIndex = guardDirectionKeys.indexOf(guard.directionKey);
-    guardDirectionKeyIndex++;
-    if (guardDirectionKeyIndex > guardDirectionKeys.length - 1)
-      guardDirectionKeyIndex = 0;
-    guard.directionKey = guardDirectionKeys[guardDirectionKeyIndex];
-  } else {
-    guard.x = guardNewX;
-    guard.y = guardNewY;
-    if (map?.[guard.y]?.[guard.x]?.value !== undefined) {
-      map[guard.y][guard.x].directionKeys.push(guard.directionKey);
-      map[guard.y][guard.x].value = "X";
     }
   }
+  if (!start) throw new Error("Map must contain a guard");
+  return { grid, start, direction };
+};
 
-  return { guard, map };
+const patrol = (
+  grid: string[][],
+  start: Position,
+  initialDirection: number,
+  obstacle?: string,
+) => {
+  let { x, y } = start;
+  let direction = initialDirection;
+  const states = new Set<string>();
+  const visited = new Set<string>();
+  while (grid[y]?.[x] !== undefined) {
+    const state = `${x},${y},${direction}`;
+    if (states.has(state)) return { visited, loop: true };
+    states.add(state);
+    visited.add(`${x},${y}`);
+    const [dx, dy] = directions[direction];
+    const nextX = x + dx;
+    const nextY = y + dy;
+    if (grid[nextY]?.[nextX] === "#" || `${nextX},${nextY}` === obstacle) {
+      direction = (direction + 1) % 4;
+    } else {
+      x = nextX;
+      y = nextY;
+    }
+  }
+  return { visited, loop: false };
 };
 
 export const partOne = (input = "") => {
-  let guard = { directionKey: "", x: -1, y: -1 };
-  let map = [];
-  ({ guard, map } = initializeMap(input, guard));
-
-  while (guardIsInMap(guard, map)) {
-    ({ guard, map } = moveGuard(guard, map));
-  }
-
-  const numberOfDistinctPositions = map.reduce(
-    (total: number, row) =>
-      total +
-      row.reduce((total, cell) => total + (cell.value === "X" ? 1 : 0), 0),
-    0
-  );
-
-  return numberOfDistinctPositions;
+  const { grid, start, direction } = parseMap(input);
+  return patrol(grid, start, direction).visited.size;
 };
 
 export const partTwo = (input = "") => {
-  let initialGuard = { directionKey: "", x: -1, y: -1 };
-  let initialMap = [];
-  ({ guard: initialGuard, map: initialMap } = initializeMap(
-    input,
-    initialGuard
-  ));
-
-  let numberOfObstructionPositions = 0;
-
-  for (let y = 0; y < initialMap.length; y++) {
-    for (let x = 0; x < initialMap[y].length; x++) {
-      let guard = JSON.parse(JSON.stringify(initialGuard));
-      let map = JSON.parse(JSON.stringify(initialMap));
-      map[y][x].value = "#";
-
-      while (guardIsInMap(guard, map)) {
-        ({ guard, map } = moveGuard(guard, map));
-        if (haveVisitedNextPosition(guard, map)) {
-          numberOfObstructionPositions++;
-          break;
-        }
+  const { grid, start, direction } = parseMap(input);
+  const baseline = patrol(grid, start, direction);
+  const startKey = `${start.x},${start.y}`;
+  let loops = 0;
+  for (let y = 0; y < grid.length; y++) {
+    for (let x = 0; x < grid[y].length; x++) {
+      const candidate = `${x},${y}`;
+      if (grid[y][x] !== "." || candidate === startKey) continue;
+      // An obstruction outside the original path cannot alter the patrol.
+      if (!baseline.visited.has(candidate)) {
+        if (baseline.loop) loops++;
+        continue;
       }
+      if (patrol(grid, start, direction, candidate).loop) loops++;
     }
   }
-
-  return numberOfObstructionPositions;
+  return loops;
 };
