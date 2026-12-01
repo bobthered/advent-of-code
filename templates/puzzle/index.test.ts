@@ -6,9 +6,9 @@ const example1 = await readFile(new URL("./inputs/example1.txt", import.meta.url
 const example2 = await readFile(new URL("./inputs/example2.txt", import.meta.url), "utf8");
 const input = await readFile(new URL("./inputs/input.txt", import.meta.url), "utf8");
 
-// Set each expected answer before changing it.todo to it.
+// Set the first example's expected answer. Enable the remaining tests as you work.
 describe("Part One", () => {
-  it.todo("Example", () => {
+  it("Example", () => {
     expect(partOne(example1)).toBe(0);
   });
   it.todo("User Puzzle Input", () => {

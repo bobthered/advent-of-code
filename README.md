@@ -51,8 +51,9 @@ and repository indexes. It refuses to overwrite an existing day.
 ```
 
 Paste the inputs into the text files and set the expected answers in the test
-file. Replace `it.todo` with `it` for each test as you implement the solution.
-Unfinished tests remain visible as pending; solution stubs throw until implemented.
+file. The Part One example runs immediately and fails until implemented. Replace
+`it.todo` with `it` to enable each remaining test as you work through the puzzle.
+Pending tests do not execute their callbacks. Solution stubs throw until implemented.
 Use the puzzle README to explain the approach and any useful observations.
 
 Run or watch just that puzzle, optionally selecting one part:

@@ -6,3 +6,4 @@ Only started puzzles are listed. Links show available code, not completion statu
 
 | Day | Puzzle | Code | Tests |
 | --- | --- | --- | --- |
+| 1 | [Dusty Shed](./1-dusty-shed/README.md) | [Part One](./1-dusty-shed/solution/partOne.ts) · [Part Two](./1-dusty-shed/solution/partTwo.ts) | [Tests](./1-dusty-shed/index.test.ts) |

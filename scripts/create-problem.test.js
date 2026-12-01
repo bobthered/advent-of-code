@@ -38,7 +38,7 @@ test("creates a new year with complete, importable puzzle files", async () => {
   await fs.access(path.join(problem, "inputs/input.txt"));
   await fs.access(path.join(problem, "solution/index.ts"));
   const tests = await fs.readFile(path.join(problem, "index.test.ts"), "utf8");
-  assert.equal((tests.match(/it\.todo\(/g) || []).length, 4);
+  assert.equal((tests.match(/it\.todo\(/g) || []).length, 3);
 
   // Run the generated suite through the repository's actual Vitest installation.
   const vitest = fileURLToPath(new URL("../node_modules/vitest/vitest.mjs", import.meta.url));
@@ -46,8 +46,17 @@ test("creates a new year with complete, importable puzzle files", async () => {
     encoding: "utf8",
     timeout: 30000,
   });
-  assert.equal(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /4 (?:skipped|todo)/);
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stdout + result.stderr, /Part One is not implemented/);
+  // Once the first part is implemented, its example runs while later tests stay pending.
+  await fs.writeFile(path.join(problem, "solution/partOne.ts"), "export const partOne = () => 0;\n");
+  const implemented = spawnSync(process.execPath, [vitest, "run", "--root", root, "--maxWorkers=1"], {
+    encoding: "utf8",
+    timeout: 30000,
+  });
+  assert.equal(implemented.status, 0, implemented.stdout + implemented.stderr);
+  assert.match(implemented.stdout, /1 passed/);
+  assert.match(implemented.stdout, /3 (?:skipped|todo)/);
 });
 
 test("adds days in order and refuses to overwrite an existing day", async () => {
