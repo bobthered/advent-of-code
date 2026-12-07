@@ -7,3 +7,4 @@ Only started puzzles are listed. Links show available code, not completion statu
 | Day | Puzzle | Code | Tests |
 | --- | --- | --- | --- |
 | 1 | [Dusty Shed](./1-dusty-shed/README.md) | [Part One](./1-dusty-shed/solution/partOne.ts) · [Part Two](./1-dusty-shed/solution/partTwo.ts) | [Tests](./1-dusty-shed/index.test.ts) |
+| 2 | [Fulminating Farmland](./2-fulminating-farmland/README.md) | [Part One](./2-fulminating-farmland/solution/partOne.ts) · [Part Two](./2-fulminating-farmland/solution/partTwo.ts) | [Tests](./2-fulminating-farmland/index.test.ts) |
