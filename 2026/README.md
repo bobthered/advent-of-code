@@ -9,3 +9,4 @@ Only started puzzles are listed. Links show available code, not completion statu
 | 1 | [Dusty Shed](./1-dusty-shed/README.md) | [Part One](./1-dusty-shed/solution/partOne.ts) · [Part Two](./1-dusty-shed/solution/partTwo.ts) | [Tests](./1-dusty-shed/index.test.ts) |
 | 2 | [Fulminating Farmland](./2-fulminating-farmland/README.md) | [Part One](./2-fulminating-farmland/solution/partOne.ts) · [Part Two](./2-fulminating-farmland/solution/partTwo.ts) | [Tests](./2-fulminating-farmland/index.test.ts) |
 | 3 | [Foggy Forest](./3-foggy-forest/README.md) | [Part One](./3-foggy-forest/solution/partOne.ts) · [Part Two](./3-foggy-forest/solution/partTwo.ts) | [Tests](./3-foggy-forest/index.test.ts) |
+| 4 | [Perilous Pier](./4-perilous-pier/README.md) | [Part One](./4-perilous-pier/solution/partOne.ts) · [Part Two](./4-perilous-pier/solution/partTwo.ts) | [Tests](./4-perilous-pier/index.test.ts) |
