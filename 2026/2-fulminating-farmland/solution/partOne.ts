@@ -2,7 +2,6 @@ import { waypointPositions } from "./waypointPositions";
 
 export const partOne = (input: string) => {
   let currentPosition = 0;
-  let currentWaypoint: string = "r";
   let total = 0;
 
   const waypoints = input.split("");
@@ -14,7 +13,6 @@ export const partOne = (input: string) => {
     total += distance;
 
     currentPosition = position;
-    currentWaypoint = waypoint;
   }
 
   return total;
