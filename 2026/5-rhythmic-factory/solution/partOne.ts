@@ -1,31 +1,26 @@
 import { pressButton } from "./pressButton";
 
-export const partOne = (input: string) => {
-  const availableNumbers: Set<number> = new Set();
-  const buttons = input.split(/\s/);
+export const partOne = (input: string, maxPresses = 3, maxValue = Infinity) => {
+  const buttons = input.trim().split(/\s+/);
+  const availableNumbers = new Set<number>([0]);
 
-  const getButtonsNumber = (buttons: string[]) =>
-    buttons.reduce((total, button) => pressButton(total, button), 0);
+  let currentNumbers = [0];
 
-  for (let i = 0; i < buttons.length; i++) {
-    const button1 = buttons[i];
-    const value = getButtonsNumber([button1]);
+  for (let i = 0; i < maxPresses && currentNumbers.length > 0; i++) {
+    const nextNumbers: number[] = [];
 
-    availableNumbers.add(value);
+    for (const number of currentNumbers) {
+      for (const button of buttons) {
+        const value = pressButton(number, button);
 
-    for (let j = 0; j < buttons.length; j++) {
-      const button2 = buttons[j];
-      const value = getButtonsNumber([button1, button2]);
-
-      availableNumbers.add(value);
-
-      for (let k = 0; k < buttons.length; k++) {
-        const button3 = buttons[k];
-        const value = getButtonsNumber([button1, button2, button3]);
+        if (value > maxValue || availableNumbers.has(value)) continue;
 
         availableNumbers.add(value);
+        nextNumbers.push(value);
       }
     }
+
+    currentNumbers = nextNumbers;
   }
 
   return [...availableNumbers].reduce((total, number) => total + number, 0);
