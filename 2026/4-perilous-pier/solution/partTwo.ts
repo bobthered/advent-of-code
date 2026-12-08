@@ -1,3 +1,7 @@
+import { partOne } from "./partOne";
+
 export const partTwo = (input: string) => {
-  throw new Error("Part Two is not implemented");
+  const barcode = input.replace(/\r?\n/g, "");
+
+  return partOne(barcode);
 };
