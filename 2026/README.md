@@ -10,3 +10,4 @@ Only started puzzles are listed. Links show available code, not completion statu
 | 2 | [Fulminating Farmland](./2-fulminating-farmland/README.md) | [Part One](./2-fulminating-farmland/solution/partOne.ts) · [Part Two](./2-fulminating-farmland/solution/partTwo.ts) | [Tests](./2-fulminating-farmland/index.test.ts) |
 | 3 | [Foggy Forest](./3-foggy-forest/README.md) | [Part One](./3-foggy-forest/solution/partOne.ts) · [Part Two](./3-foggy-forest/solution/partTwo.ts) | [Tests](./3-foggy-forest/index.test.ts) |
 | 4 | [Perilous Pier](./4-perilous-pier/README.md) | [Part One](./4-perilous-pier/solution/partOne.ts) · [Part Two](./4-perilous-pier/solution/partTwo.ts) | [Tests](./4-perilous-pier/index.test.ts) |
+| 5 | [Rhythmic Factory](./5-rhythmic-factory/README.md) | [Part One](./5-rhythmic-factory/solution/partOne.ts) · [Part Two](./5-rhythmic-factory/solution/partTwo.ts) | [Tests](./5-rhythmic-factory/index.test.ts) |
