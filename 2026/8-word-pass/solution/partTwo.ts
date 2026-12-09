@@ -1,3 +1,3 @@
-export const partTwo = (input: string) => {
-  throw new Error("Part Two is not implemented");
-};
+import { partOne } from "./partOne";
+
+export const partTwo = (input: string) => partOne(input, 100000000000000);
