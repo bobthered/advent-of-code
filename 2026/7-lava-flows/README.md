@@ -4,11 +4,23 @@
 
 ## Part One
 
-Add notes on the approach here. Implement [partOne.ts](./solution/partOne.ts).
+Parse each rule into an absolute position, an offset from another location, or
+a midpoint. Propagate known coordinates in either direction until `SHOVEL` is
+resolved. See [partOne.ts](./solution/partOne.ts).
 
 ## Part Two
 
-Add notes on the approach here. Implement [partTwo.ts](./solution/partTwo.ts).
+Find `X` using the same rules. Propagation alone can stall when several unknown
+locations depend on each other. In that case, solve the rules as simultaneous
+linear equations, separately for each coordinate:
+
+- Absolute position: `A = position`.
+- Offset: `A - B = offset`.
+- Midpoint: `2A - B - C = 0`.
+
+[solveConstraints.ts](./solution/solveConstraints.ts) uses exact integer
+elimination and solves only for the requested result. Other locations may
+remain underdetermined even when `X` has a unique answer.
 
 ## Testing
 

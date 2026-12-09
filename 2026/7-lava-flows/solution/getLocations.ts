@@ -34,7 +34,10 @@ export const getLocations = (input: string): Locations =>
         from = { key: location, x: coordinates[0], y: coordinates[1] };
       }
 
-      locations.set(key, { between, from, x, y });
+      locations.set(key, [
+        ...(locations.get(key) ?? []),
+        { between, from, x, y },
+      ]);
 
       return locations;
     }, new Map());
