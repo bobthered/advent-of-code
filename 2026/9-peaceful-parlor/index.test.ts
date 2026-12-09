@@ -26,10 +26,13 @@ describe("Part One", () => {
 });
 
 describe("Part Two", () => {
-  it.todo("Example", () => {
-    expect(partTwo(example2)).toBe(0);
+  it("Example", () => {
+    expect(partTwo(example2)).toBe(662985);
   });
-  it.todo("User Puzzle Input", () => {
-    expect(partTwo(input)).toBe(0);
+  it("Larger example", () => {
+    expect(partTwo(example1)).toBe(2663193);
+  });
+  it("User Puzzle Input", () => {
+    expect(partTwo(input)).toBe(8792628563);
   });
 });
