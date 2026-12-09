@@ -12,3 +12,4 @@ Only started puzzles are listed. Links show available code, not completion statu
 | 4 | [Perilous Pier](./4-perilous-pier/README.md) | [Part One](./4-perilous-pier/solution/partOne.ts) · [Part Two](./4-perilous-pier/solution/partTwo.ts) | [Tests](./4-perilous-pier/index.test.ts) |
 | 5 | [Rhythmic Factory](./5-rhythmic-factory/README.md) | [Part One](./5-rhythmic-factory/solution/partOne.ts) · [Part Two](./5-rhythmic-factory/solution/partTwo.ts) | [Tests](./5-rhythmic-factory/index.test.ts) |
 | 6 | [Obscured Airfield](./6-obscured-airfield/README.md) | [Part One](./6-obscured-airfield/solution/partOne.ts) · [Part Two](./6-obscured-airfield/solution/partTwo.ts) | [Tests](./6-obscured-airfield/index.test.ts) |
+| 7 | [Lava Flows](./7-lava-flows/README.md) | [Part One](./7-lava-flows/solution/partOne.ts) · [Part Two](./7-lava-flows/solution/partTwo.ts) | [Tests](./7-lava-flows/index.test.ts) |
