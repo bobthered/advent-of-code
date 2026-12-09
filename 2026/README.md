@@ -13,3 +13,4 @@ Only started puzzles are listed. Links show available code, not completion statu
 | 5 | [Rhythmic Factory](./5-rhythmic-factory/README.md) | [Part One](./5-rhythmic-factory/solution/partOne.ts) · [Part Two](./5-rhythmic-factory/solution/partTwo.ts) | [Tests](./5-rhythmic-factory/index.test.ts) |
 | 6 | [Obscured Airfield](./6-obscured-airfield/README.md) | [Part One](./6-obscured-airfield/solution/partOne.ts) · [Part Two](./6-obscured-airfield/solution/partTwo.ts) | [Tests](./6-obscured-airfield/index.test.ts) |
 | 7 | [Lava Flows](./7-lava-flows/README.md) | [Part One](./7-lava-flows/solution/partOne.ts) · [Part Two](./7-lava-flows/solution/partTwo.ts) | [Tests](./7-lava-flows/index.test.ts) |
+| 8 | [Word Pass](./8-word-pass/README.md) | [Part One](./8-word-pass/solution/partOne.ts) · [Part Two](./8-word-pass/solution/partTwo.ts) | [Tests](./8-word-pass/index.test.ts) |
