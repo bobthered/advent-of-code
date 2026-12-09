@@ -1,38 +1,12 @@
-import { getDistances } from "./getDistances";
+import { getCoordinates } from "./getCoordinates";
 
 export const partOne = (input: string) => {
-  const neighbors: Map<number, Set<number>> = new Map();
+  const coordinates = getCoordinates(input);
 
-  input
-    .trim()
-    .split(/\r?\n/)
-    .forEach((instruction) => {
-      const [id, ids] = instruction.split(/-/);
+  const width = Math.sqrt(coordinates.size);
+  const center = (width - 1) / 2;
 
-      ids
-        .split(/,/)
-        .map(Number)
-        .forEach((neighborId) => {
-          neighbors.set(
-            Number(id),
-            (neighbors.get(Number(id)) ?? new Set()).add(neighborId),
-          );
-          neighbors.set(
-            neighborId,
-            (neighbors.get(neighborId) ?? new Set()).add(Number(id)),
-          );
-        });
-    });
-
-  const cornerIds: number[] = [...neighbors]
-    .filter(([_, neighbors]) => neighbors.size === 2)
-    .map(([id]) => id);
-
-  const distances = cornerIds.map((id) => getDistances(id, neighbors));
-
-  for (const id of neighbors.keys()) {
-    const cornerDistances = distances.map((distance) => distance.get(id));
-
-    if (new Set(cornerDistances).size === 1) return id;
+  for (const [id, [x, y]] of coordinates) {
+    if (x === center && y === center) return id;
   }
 };

@@ -1,8 +1,8 @@
 export const getDistances = (
   startId: number,
   neighbors: Map<number, Set<number>>,
-): Map<number, number> => {
-  const distances: Map<number, number> = new Map([[startId, 0]]);
+) => {
+  const distances = new Map<number, number>([[startId, 0]]);
 
   let currentIds = [startId];
   let distance = 0;

@@ -26,10 +26,21 @@ describe("Part One", () => {
 });
 
 describe("Part Two", () => {
-  it.todo("Example", () => {
-    expect(partTwo(example2)).toBe(0);
+  it("Example", () => {
+    expect(
+      partTwo(
+        example2,
+        new Map([
+          [1, [11, 20]],
+          [2, [10, 22]],
+          [3, [12, 20]],
+        ]),
+        7,
+      ),
+    ).toBe("12,22");
   });
-  it.todo("User Puzzle Input", () => {
-    expect(partTwo(input)).toBe(0);
+
+  it("User Puzzle Input", () => {
+    expect(partTwo(input)).toBe("36,53");
   });
 });
